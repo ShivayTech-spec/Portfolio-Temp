@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ShivayTech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b0d12;
+            --border: #1c2130;
+            --muted: #868c9c;
+            --nav-link: #a3a9b6;
+            --accent: #2f6df6;
+            --gap: 20px;
+            --wrap: min(1440px, calc(100vw - 48px));
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f1f2f6;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+            background-color: var(--bg);
+            background-image: url("bg-noise.png");
+            background-size: 128px 128px;
+            image-rendering: pixelated;
+            background-attachment: fixed;
+        }
+
+        .wrap {
+            width: var(--wrap);
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* NAV */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding-top: 15px;
+        }
+
+        .nav {
+            background: rgba(18, 21, 28, .86);
+            /* #12151C at 86% */
+            border: 1px solid var(--border);
+            height: 55px;
+            width: 1150px;
+            color: #9AA1AD;
+            max-width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 7px 0 14px;
+            border-radius: 35px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: width .35s ease, box-shadow .35s ease;
+        }
+
+        .nav.scrolled {
+            width: 930px;
+        }
+
+        .logo {
+            width: 27px;
+            height: 27px;
+            border-radius: 9px;
+            background: var(--accent);
+            display: grid;
+            place-items: center;
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav ul a {
+            color: var(--nav-link);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color .2s;
+        }
+
+        .nav ul a:hover {
+            color: #fff;
+        }
+
+        .btn {
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            height: 42px;
+            padding: 0 30px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 12px;
+            transition: filter .2s;
+        }
+
+        .btn:hover {
+            filter: brightness(1.12);
+        }
+
+        .btn:focus-visible,
+        .nav a:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        /* HERO */
+        .hero-wrap {
+            padding-top: 62px;
+        }
+
+
+        .hero-wrap h1 {
+            font-weight: 750;
+            font-size: min(calc((100vw - 52px) * .153), 200px);
+            line-height: 1;
+            letter-spacing: -.07em;
+            white-space: nowrap;
+            color: #f1f2f6;
+            text-align: center;
+        }
+
+        .hero-wrap p {
+            margin-top: 33px;
+            margin-left: 250px;
+            max-width: 600px;
+            font-size: 20px;
+            line-height: 27px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .hero-wrap p span {
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        /* CARD STRIP */
+        .strip {
+            margin-top: 82px;
+            padding-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .marquee {
+            display: flex;
+            width: max-content;
+            animation: loop 45s linear infinite;
+        }
+
+        .marquee:hover {
+            animation-play-state: paused;
+        }
+
+        .group {
+            display: flex;
+            gap: var(--gap);
+            padding-right: var(--gap);
+        }
+
+        @keyframes loop {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .card {
+            position: relative;
+            display: block;
+            flex: none;
+            height: 220px;
+            border-radius: 26px;
+            overflow: hidden;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .card svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .card:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .label {
+            position: absolute;
+            left: 15px;
+            bottom: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(20, 20, 22, .88);
+            color: #fff;
+            font-size: 17px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity .25s, transform .25s;
+            pointer-events: none;
+        }
+
+        .label small {
+            font-family: ui-monospace, "SF Mono", Menlo, monospace;
+            font-size: 14px;
+            color: #c9cdd8;
+        }
+
+        .card:hover .label,
+        .card:focus-visible .label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .w300 {
+            width: 300px;
+        }
+
+        .w375 {
+            width: 240px;
+        }
+
+        .w425 {
+            width: 340px;
+        }
+
+        .t {
+            font-family: Inter, sans-serif;
+            font-weight: 800;
+        }
+
+
+        /* SECOND SECTION: SELECTED WORK */
+        .work {
+            padding: 140px 0 120px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #7f9bff;
+        }
+
+        .work h2,
+        .ex-head h2,
+        .ex-gal h2 {
+            margin-top: 17px;
+            font-size: 44px;
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -.065em;
+            color: #f1f2f6;
+        }
+
+        .lead {
+            max-width: 350px;
+            margin: 28px auto 0;
+            font-size: 16px;
+            line-height: 24px;
+            color: #9097a8;
+        }
+
+        .cases {
+            width: min(1500px, calc(82vw - 48px));
+            margin: 60px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .case {
+            position: relative;
+            display: block;
+            aspect-ratio: 12 / 7;
+            border-radius: 40px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #fff;
+            text-align: left;
+        }
+
+        .case>svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .case:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 4px;
+        }
+
+        .bar {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            height: 65px;
+            padding: 0 24px 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-radius: 20px;
+            background: rgba(18, 19, 24, .94);
+        }
+
+        .bar h3 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -.045em;
+        }
+
+        .bar span {
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: 15px;
+            letter-spacing: .02em;
+            color: #d4d7e0;
+            white-space: nowrap;
+        }
+
+        .more {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .more a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 300px;
+            max-width: calc(100% - 48px);
+            height: 50px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: filter .2s;
+        }
+
+        .more a:hover {
+            filter: brightness(1.12);
+        }
+
+        .more a:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+
+        /* THIRD SECTION: ABOUT (sticky portrait + card that slides over it) */
+        .about {
+            padding: 40px 0 140px;
+        }
+
+        .about-stage {
+            width: min(680px, calc(100vw - 48px));
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .portrait {
+            position: sticky;
+            top: 75px;
+            height: min(830px, calc(100vh - 95px));
+            border-radius: 30px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1b3c94 0%, #2a6af0 55%, #7fa6fa 100%);
+        }
+
+        .portrait svg,
+        .portrait img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .status {
+            position: absolute;
+            left: 25px;
+            bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: rgba(18, 20, 28, .92);
+            color: #fff;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .status i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #34d36b;
+        }
+
+        .about-card {
+            position: relative;
+            z-index: 2;
+            margin-top: 47px;
+            padding: 52px 50px 48px;
+            border: 1px solid #1a1e2a;
+            border-radius: 40px;
+            background: #0c0e13;
+        }
+
+        .about-card h2 {
+            max-width: 540px;
+            margin-top: 28px;
+            font-size: 46px;
+            line-height: 61px;
+            font-weight: 700;
+            letter-spacing: -.065em;
+            color: #f1f2f6;
+        }
+
+        .about-card p.copy {
+            margin-top: 40px;
+            font-size: 15px;
+            line-height: 24px;
+            color: #e0e2e8;
+        }
+
+        .about-card p.copy+p.copy {
+            margin-top: 30px;
+        }
+
+        .book {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 55px;
+            margin-top: 30px;
+            border-radius: 999px;
+            background: #151822;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: filter .2s;
+        }
+
+        .book:hover {
+            filter: brightness(1.25);
+        }
+
+        .book:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .mono-label {
+            margin-top: 30px;
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: 14px;
+            letter-spacing: .0.5em;
+            text-transform: uppercase;
+            color: #7d8394;
+        }
+
+        .about-card .eyebrow {
+            text-align: left;
+            letter-spacing: .1em;
+        }
+
+        .jobs {
+            margin-top: 28px;
+            list-style: none;
+        }
+
+        .jobs li {
+            padding: 27px 0 32px;
+            border-top: 1px solid #1c202b;
+        }
+
+        .jobs time {
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: 15px;
+            color: #8b91a3;
+        }
+
+        .jobs h3 {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .jobs .co {
+            margin-top: 6px;
+            font-size: 14px;
+            color: #8b91a3;
+        }
+
+        .jobs .what {
+            margin-top: 14px;
+            font-size: 20px;
+            color: #e4e6ec;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+            list-style: none;
+        }
+
+        .chips li {
+            display: inline-flex;
+            align-items: center;
+            height: 30px;
+            padding: 0 15px;
+            border: 1px solid #1f2433;
+            border-radius: 999px;
+            background: #151822;
+            font-size: 14px;
+            color: #e4e6ec;
+        }
+
+        @media (max-width: 800px) {
+            .nav {
+                grid-template-columns: 1fr auto;
+            }
+
+            .nav ul {
+                display: none;
+            }
+
+            .btn {
+                padding: 0 22px;
+                font-size: 16px;
+            }
+
+            .hero-wrap {
+                padding-top: 40px;
+            }
+
+            .hero-wrap p {
+                margin: 24px 24px 0;
+                font-size: 20px;
+                line-height: 29px;
+            }
+
+            .strip {
+                margin-top: 56px;
+            }
+
+            .card {
+                height: 210px;
+            }
+
+            .work {
+                padding: 80px 0 72px;
+            }
+
+            .work h2 {
+                font-size: 38px;
+            }
+
+            .lead {
+                font-size: 17px;
+                line-height: 28px;
+                padding: 0 24px;
+            }
+
+            .case {
+                aspect-ratio: 4 / 3;
+                border-radius: 26px;
+            }
+
+            .bar {
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                height: 56px;
+                padding: 0 18px;
+                border-radius: 20px;
+            }
+
+            .bar h3 {
+                font-size: 19px;
+            }
+
+            .bar span {
+                display: none;
+            }
+
+            .more {
+                margin-top: 40px;
+            }
+
+            .more a {
+                height: 56px;
+                font-size: 16px;
+            }
+
+            .about {
+                padding: 24px 0 80px;
+            }
+
+            .about-stage {
+                width: calc(100vw - 32px);
+            }
+
+            .portrait {
+                height: min(560px, 72vh);
+                border-radius: 28px;
+            }
+
+            .about-card {
+                padding: 32px 24px 28px;
+                border-radius: 28px;
+            }
+
+            .about-card h2 {
+                font-size: 36px;
+                line-height: 40px;
+            }
+
+            .about-card p.copy {
+                font-size: 17px;
+                line-height: 29px;
+            }
+
+            .jobs h3 {
+                font-size: 20px;
+            }
+
+            .jobs .what {
+                font-size: 17px;
+            }
+
+            .w300 {
+                width: 230px;
+            }
+
+            .w375 {
+                width: 290px;
+            }
+
+            .w425 {
+                width: 320px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee {
+                animation-duration: 180s;
+            }
+        }
+
+        /* FOURTH SECTION: EXPLORATIONS (globe -> explode -> masonry -> gallery) */
+        .explore {
+            padding-bottom: 60px;
+        }
+
+        .ex-track {
+            position: relative;
+        }
+
+        .ex-stage {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .ex-globe {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            opacity: 0;
+            perspective: 1400px;
+            touch-action: pan-y;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .ex-globe.grab {
+            cursor: grabbing;
+        }
+
+        .ex-scale {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+        }
+
+        .ex-sphere {
+            width: 1px;
+            height: 1px;
+            transform-style: preserve-3d;
+        }
+
+        .sheet {
+            position: absolute;
+            left: -32px;
+            top: -43px;
+            width: 64px;
+            height: 86px;
+            overflow: hidden;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .sheet img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            -webkit-user-drag: none;
+        }
+
+        .ex-grid {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            z-index: 2;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .ex-head {
+            padding-top: 100px;
+            margin-bottom: 71px;
+            text-align: center;
+        }
+
+        .ex-cols {
+            width: var(--wrap);
+            margin: 0 auto;
+            padding-bottom: 90px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            align-items: start;
+        }
+
+        .ex-cols>div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item {
+            margin-bottom: 30px;
+        }
+
+        .pic {
+            border-radius: 28px;
+            overflow: hidden;
+            background: #151822;
+        }
+
+        .pic img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .r45 {
+            aspect-ratio: 4 / 5;
+        }
+
+        .r11 {
+            aspect-ratio: 1;
+        }
+
+        .rw {
+            aspect-ratio: 460 / 312;
+        }
+
+        .rw2 {
+            aspect-ratio: 460 / 287;
+        }
+
+        .item figcaption {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .item figcaption b {
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: -.03em;
+            color: #f1f2f6;
+        }
+
+        .item figcaption span {
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: 15px;
+            color: #9097a8;
+            white-space: nowrap;
+        }
+
+        .ex-gal {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 90px 24px 40px;
+            text-align: center;
+        }
+
+        .ex-gal .lead {
+            max-width: 560px;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 10px;
+            width: min(1024px, 100%);
+            height: min(400px, 50vh);
+            margin-top: 56px;
+        }
+
+        .gallery div {
+            flex-grow: 1;
+            width: 224px;
+            min-width: 0;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: width .5s ease;
+        }
+
+        .gallery div:hover {
+            width: 100%;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        @media (max-width: 800px) {
+            .ex-cols {
+                grid-template-columns: 1fr;
+            }
+
+            .ex-head {
+                padding-top: 84px;
+                margin-bottom: 40px;
+            }
+
+            .ex-head h2,
+            .ex-gal h2 {
+                font-size: 38px;
+            }
+
+            .item figcaption b {
+                font-size: 20px;
+            }
+
+            .gallery {
+                height: 300px;
+                margin-top: 36px;
+            }
+        }
+
+        /* FIFTH SECTION: FOOTER */
+        .site-footer {
+            border-top: 1px solid #141824;
+            padding-top: 100px;
+        }
+
+        .ft-wrap {
+            width: var(--wrap);
+            margin: 0 auto;
+        }
+
+        .ft-top {
+            display: grid;
+            grid-template-columns: 498fr 331fr 330fr 281fr;
+            align-items: start;
+        }
+
+        .ft-brand .ft-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #f1f2f6;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: -.03em;
+        }
+
+        .ft-brand .ft-logo i {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--accent);
+            display: grid;
+            place-items: center;
+        }
+
+        .ft-brand p {
+            max-width: 390px;
+            margin-top: 16px;
+            font-size: 17.6px;
+            line-height: 27.5px;
+            color: #868c9c;
+        }
+
+        .ft-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            height: 40px;
+            margin-top: 16px;
+            padding: 0 16px;
+            border: 1px solid #1c2130;
+            border-radius: 999px;
+            background: #0f1218;
+            color: #f1f2f6;
+            font-size: 17.4px;
+            font-weight: 500;
+        }
+
+        .ft-pill i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #34d36b;
+        }
+
+        .ft-h {
+            margin-top: 4px;
+            margin-bottom: 17px;
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #868c9c;
+        }
+
+        .ft-links {
+            list-style: none;
+        }
+
+        .ft-links li {
+            margin-bottom: 21px;
+        }
+
+        .ft-pages {
+            padding-top: 4px;
+        }
+
+        .ft-else li {
+            margin-bottom: 22.5px;
+        }
+
+        .ft-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            line-height: 25px;
+            color: #e0e2e8;
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .ft-links a:hover {
+            color: #fff;
+        }
+
+        .ft-links a svg {
+            width: 13px;
+            height: 13px;
+            flex: none;
+            color: #868c9c;
+        }
+
+        .ft-mail {
+            display: inline-block;
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: 15.5px;
+            color: #e0e2e8;
+            text-decoration: none;
+        }
+
+        .ft-mail:hover {
+            color: #fff;
+        }
+
+        .ft-loc {
+            margin-top: 14px;
+            font-size: 17.6px;
+            color: #868c9c;
+        }
+
+        .ft-mark {
+            position: relative;
+            width: 100%;
+            margin-top: 60px;
+            aspect-ratio: 5 / 1;
+            touch-action: pan-y;
+        }
+
+        .ft-mark canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .ft-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 50px;
+            padding: 26px 0 30px;
+            border-top: 1px solid #141824;
+            font-size: 18px;
+            color: #868c9c;
+        }
+
+        .ft-top-btn {
+            width: 55px;
+            height: 55px;
+            border: 1px solid #1c2130;
+            border-radius: 50%;
+            background: #10131b;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: filter .2s;
+        }
+
+        .ft-top-btn:hover {
+            filter: brightness(1.3);
+        }
+
+        .ft-top-btn:focus-visible,
+        .ft-links a:focus-visible,
+        .ft-mail:focus-visible,
+        .ft-logo:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 800px) {
+            .site-footer {
+                padding-top: 64px;
+            }
+
+            .ft-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 44px 24px;
+            }
+
+            .ft-brand {
+                grid-column: 1 / -1;
+            }
+
+            .ft-mark {
+                margin-top: 44px;
+            }
+
+            .ft-bottom {
+                font-size: 15px;
+                margin-top: 36px;
+            }
+
+            .ft-top-btn {
+                width: 48px;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <nav class="nav" id="nav">
+                <a class="logo" href="#" aria-label="ShivayTech home">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                        <rect x="1" y="1" width="8" height="8" rx="2" fill="#fff" />
+                        <rect x="13" y="1" width="8" height="8" rx="2" fill="#fff" />
+                        <rect x="1" y="13" width="8" height="8" rx="2" fill="#fff" />
+                        <rect x="13" y="13" width="8" height="8" rx="2" fill="#fff" />
+                        <rect x="8" y="8" width="6" height="6" rx="1.5" fill="#2f6df6" />
+                    </svg>
+                </a>
+                <ul>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#explorations">Explorations</a></li>
+                </ul>
+                <a class="btn" href="#contact">Get it Free
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-wrap" id="home">
+            <h1>Shivay Tech</h1>
+            <p>I design software for small teams and build the front end myself. <span>What you approve in Figma is what
+                    your customers get.</span></p>
+        </section>
+
+        <section class="strip" id="work" aria-label="Selected work">
+            <div class="marquee" id="marquee">
+                <div class="group" id="group">
+
+                    <a class="card w375" href="project-one.html">
+                        <svg viewBox="0 0 375 275" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <radialGradient id="g1" cx=".5" cy="1" r=".8">
+                                    <stop offset="0" stop-color="#ff6a1a" />
+                                    <stop offset=".35" stop-color="#b3260c" />
+                                    <stop offset=".7" stop-color="#2a0c0a" />
+                                    <stop offset="1" stop-color="#0b0b0e" />
+                                </radialGradient>
+                            </defs>
+                            <rect width="375" height="275" fill="#0b0b0e" />
+                            <polygon points="75,40 305,52 300,205 80,196" fill="url(#g1)" stroke="#d0d3da"
+                                stroke-width="2" />
+                            <text class="t" x="190" y="182" text-anchor="middle" font-size="17" fill="#fff"
+                                letter-spacing="-1" transform="rotate(1.5 190 182)">WE BUILD ONCHAIN</text>
+                            <rect x="165" y="205" width="46" height="34" fill="#3a3a40" />
+                            <rect x="20" y="240" width="335" height="35" fill="#17171b" />
+                        </svg>
+                        <span class="label">Onchain Studio <small>2024</small></span>
+                    </a>
+
+                    <a class="card w425" href="project-two.html">
+                        <svg viewBox="0 0 425 275" preserveAspectRatio="xMidYMid slice">
+                            <rect width="425" height="275" fill="#e4e4e4" />
+                            <polygon points="0,185 425,150 425,275 0,275" fill="#d6d6d6" />
+                            <polygon points="75,22 315,16 322,170 82,182" fill="#fff" stroke="#111" stroke-width="5" />
+                            <text class="t" x="180" y="138" font-size="30" fill="#111" letter-spacing="-1.5">TECH</text>
+                            <text class="t" x="180" y="164" font-size="30" fill="#111"
+                                letter-spacing="-1.5">MCKPS</text>
+                            <rect x="105" y="40" width="60" height="4" fill="#bbb" />
+                            <rect x="105" y="50" width="90" height="4" fill="#ccc" />
+                            <polygon points="55,184 335,172 365,218 20,236" fill="#2b2b2f" />
+                            <polygon points="68,192 328,181 348,208 42,222" fill="#1a1a1d" />
+                            <rect x="0" y="236" width="40" height="39" fill="#222" />
+                        </svg>
+                        <span class="label">Tech Mockups <small>2024</small></span>
+                    </a>
+
+                    <a class="card w300" href="project-three.html">
+                        <svg viewBox="0 0 300 275" preserveAspectRatio="xMidYMid slice">
+                            <rect width="300" height="275" fill="#2f63c4" />
+                            <rect width="300" height="70" fill="#1d3f94" />
+                            <polygon points="30,40 250,26 262,150 44,166" fill="#d8dce6" />
+                            <polygon points="42,50 142,44 148,148 52,154" fill="#3f6cf0" />
+                            <polygon points="142,44 242,38 250,142 148,148" fill="#f5efe6" />
+                            <text class="t" x="170" y="100" font-size="20" fill="#222" letter-spacing="-1">“off
+                                duty”</text>
+                            <circle cx="82" cy="100" r="14" fill="#fff" />
+                            <circle cx="82" cy="102" r="6" fill="#111" />
+                            <circle cx="115" cy="104" r="14" fill="#fff" />
+                            <circle cx="115" cy="106" r="6" fill="#111" />
+                            <polygon points="20,176 270,160 300,214 0,236" fill="#c9ced8" />
+                            <polygon points="55,188 240,177 262,205 35,218" fill="#26262a" />
+                        </svg>
+                        <span class="label">Off Duty <small>2023</small></span>
+                    </a>
+
+                    <a class="card w375" href="project-four.html">
+                        <svg viewBox="0 0 375 275" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#fff" />
+                                    <stop offset="1" stop-color="#ff6fb5" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="375" height="275" fill="#eeeeee" />
+                            <g transform="rotate(22 230 140)">
+                                <rect x="180" y="20" width="110" height="215" rx="20" fill="#111" />
+                                <rect x="185" y="25" width="100" height="205" rx="16" fill="url(#g5)" />
+                                <rect x="215" y="30" width="40" height="9" rx="4.5" fill="#111" />
+                                <text class="t" x="203" y="130" font-size="30" fill="#111" letter-spacing="-2"
+                                    transform="rotate(-12 203 130)">new</text>
+                            </g>
+                            <path d="M90 275 C110 200 150 170 190 185 L215 215 C185 225 175 250 170 275 Z"
+                                fill="#7a4a2f" />
+                        </svg>
+                        <span class="label">Orchardly for iOS <small>2024</small></span>
+                    </a>
+
+                    <a class="card w375" href="project-five.html">
+                        <svg viewBox="0 0 375 275" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#050506" />
+                                    <stop offset="1" stop-color="#23262e" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="375" height="275" fill="url(#g6)" />
+                            <polygon points="215,60 330,48 336,150 220,160" fill="#1a1c22" stroke="#3a3e48"
+                                stroke-width="2" />
+                            <text class="t" x="270" y="104" text-anchor="middle" font-size="14" fill="#c9cdd8"
+                                transform="rotate(-5 270 104)">QUALITY</text>
+                            <text class="t" x="274" y="120" text-anchor="middle" font-size="14" fill="#c9cdd8"
+                                transform="rotate(-5 274 120)">SCENES</text>
+                            <circle cx="100" cy="115" r="46" fill="#0a0a0c" />
+                            <rect x="50" y="155" width="100" height="120" rx="30" fill="#0a0a0c" />
+                        </svg>
+                        <span class="label">Quality Scenes <small>2023</small></span>
+                    </a>
+
+                    <a class="card w300" href="project-six.html">
+                        <svg viewBox="0 0 300 275" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#a77a4c" />
+                                    <stop offset="1" stop-color="#5e3f22" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="300" height="275" fill="url(#g3)" />
+                            <rect x="90" y="70" width="170" height="110" rx="6" fill="#16181d"
+                                transform="rotate(-4 175 125)" />
+                            <rect x="100" y="82" width="60" height="6" rx="3" fill="#3a3f4b"
+                                transform="rotate(-4 175 125)" />
+                            <rect x="100" y="96" width="110" height="4" rx="2" fill="#2a2e38"
+                                transform="rotate(-4 175 125)" />
+                        </svg>
+                        <span class="label">Softlight <small>2023</small></span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="work" id="case-studies">
+            <p class="eyebrow">Selected work</p>
+            <h2>Recent case studies.</h2>
+            <p class="lead">Research, design and front-end work for products people use every day.</p>
+
+            <div class="cases">
+
+                <a class="case" href="case-kestrel.html">
+                    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="c1bg" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#6a4a2d" />
+                                <stop offset=".5" stop-color="#8d6e4b" />
+                                <stop offset="1" stop-color="#a48a69" />
+                            </linearGradient>
+                            <linearGradient id="c1txt" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#fff" />
+                                <stop offset="1" stop-color="#8b8d93" />
+                            </linearGradient>
+                            <linearGradient id="c1floor" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#6b4a30" />
+                                <stop offset="1" stop-color="#3f2b1b" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="1200" height="700" fill="url(#c1bg)" />
+                        <rect x="560" y="500" width="145" height="150" fill="#c9b494" />
+                        <polygon points="560,505 700,492 712,650 574,650" fill="#d6c3a5" />
+                        <polygon points="334,182 918,52 892,462 286,546" fill="#cdb89a" />
+                        <polygon points="342,188 910,60 885,455 294,538" fill="#050505" />
+                        <rect x="0" y="652" width="1200" height="48" fill="url(#c1floor)" />
+                        <rect x="545" y="125" width="150" height="34" rx="17" fill="#25252a"
+                            transform="rotate(-10 620 142)" />
+                        <rect x="834" y="87" width="58" height="26" rx="13" fill="#fff"
+                            transform="rotate(-10 863 100)" />
+                        <text x="596" y="296" fill="#fff" font-size="26" text-anchor="middle"
+                            font-family="Inter,sans-serif">+</text>
+                        <text class="t" x="312" y="506" font-size="96" font-style="italic" fill="url(#c1txt)"
+                            letter-spacing="-5" transform="rotate(-10 312 506)">SOFTLIGHT</text>
+                        <text x="690" y="420" font-size="9" fill="#fff" font-family="Inter,sans-serif"
+                            transform="rotate(-10 690 420)">Send, store, and stake across every chain in one</text>
+                    </svg>
+                    <div class="bar">
+                        <h3>Kestrel CLI docs</h3><span>2022 · Docs site + front end</span>
+                    </div>
+                </a>
+
+                <a class="case" href="case-loopcraft.html">
+                    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+                        <rect width="1200" height="700" fill="#2b62bf" />
+                        <rect width="1200" height="230" fill="#1c3f94" />
+                        <polygon points="285,92 865,26 885,382 318,459" fill="#e8ebf2" />
+                        <polygon points="292,100 585,68 612,440 322,452" fill="#4776f5" />
+                        <polygon points="585,68 858,34 880,378 612,440" fill="#fbf3ec" />
+                        <circle cx="400" cy="264" r="38" fill="#fff" stroke="#111" stroke-width="5" />
+                        <circle cx="415" cy="270" r="16" fill="#111" />
+                        <circle cx="487" cy="272" r="38" fill="#fff" stroke="#111" stroke-width="5" />
+                        <circle cx="502" cy="278" r="16" fill="#111" />
+                        <text x="745" y="215" font-family="Georgia,serif" font-weight="700" font-size="76" fill="#111"
+                            text-anchor="middle" letter-spacing="-4">“off</text>
+                        <text x="725" y="280" font-family="Georgia,serif" font-weight="700" font-size="76" fill="#111"
+                            text-anchor="middle" letter-spacing="-4">duty”</text>
+                        <polygon points="320,444 890,389 1055,592 430,684" fill="#c8ccd8" />
+                        <polygon points="395,504 855,430 920,526 450,599" fill="#1b1b1f" />
+                    </svg>
+                    <div class="bar">
+                        <h3>Loopcraft design system</h3><span>2023 · Design systems lead</span>
+                    </div>
+                </a>
+
+                <a class="case" href="case-orchardly.html">
+                    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="c3scr" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#fff" />
+                                <stop offset="1" stop-color="#f06fb0" />
+                            </linearGradient>
+                            <linearGradient id="c3shade" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset=".55" stop-color="#000" stop-opacity="0" />
+                                <stop offset="1" stop-color="#000" stop-opacity=".4" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="1200" height="700" fill="#ececec" />
+                        <g transform="rotate(27 640 330)">
+                            <rect x="520" y="-20" width="240" height="560" rx="48" fill="#161616" />
+                            <rect x="530" y="-10" width="220" height="540" rx="40" fill="url(#c3scr)" />
+                            <rect x="585" y="6" width="100" height="26" rx="13" fill="#111" />
+                            <text class="t" x="560" y="250" font-size="112" fill="#111" letter-spacing="-8"
+                                transform="rotate(-12 560 250)">new</text>
+                            <circle cx="640" cy="372" r="24" fill="none" stroke="#111" stroke-width="5" />
+                        </g>
+                        <path d="M180 700 C260 520 330 380 470 250 L545 300 C525 420 560 540 600 640 L640 700 Z"
+                            fill="#6e4630" />
+                        <rect width="1200" height="700" fill="url(#c3shade)" />
+                    </svg>
+                    <div class="bar">
+                        <h3>Orchardly for iOS</h3><span>2024 · Product designer</span>
+                    </div>
+                </a>
+
+            </div>
+
+            <div class="more">
+                <a href="work.html">See all work
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-stage">
+
+                <div class="portrait">
+
+                    <img src="Sakshi.png" alt="Portrait of Shivay">
+                    <!-- <svg viewBox="0 0 813 830" preserveAspectRatio="xMidYMax slice" aria-label="Portrait placeholder">
+                        <path d="M395 380 C320 400 200 430 160 540 L118 700 L130 830 L700 830 L716 700 C700 560 640 430 548 380 Z" fill="#0d0d10" />
+                        <path d="M372 330 L372 392 C392 420 440 420 462 392 L462 330 Z" fill="#b97d58" />
+                        <ellipse cx="416" cy="215" rx="80" ry="108" fill="#c68f67" />
+                        <path d="M338 235 C340 330 390 345 420 345 C455 345 495 320 496 235 C470 270 440 280 416 280 C392 280 365 270 338 235 Z" fill="#2a1a13" />
+                        <path d="M332 190 C318 100 380 70 430 78 C500 70 540 120 502 195 C490 150 450 125 410 130 C370 130 345 155 332 190 Z" fill="#2a1a13" />
+                        <circle cx="384" cy="222" r="27" fill="none" stroke="#1b1b1e" stroke-width="5" />
+                        <circle cx="456" cy="222" r="27" fill="none" stroke="#1b1b1e" stroke-width="5" />
+                        <path d="M411 220 L429 220" stroke="#1b1b1e" stroke-width="5" />
+                        <path d="M398 292 C410 300 424 300 436 292" fill="none" stroke="#f2d8c8" stroke-width="6" stroke-linecap="round" />
+                    </svg> -->
+                    <span class="status"><i></i>Open for new projects</span>
+                </div>
+
+                <article class="about-card">
+                    <p class="eyebrow">About</p>
+                    <h2>Eight years of making complicated software easier to use.</h2>
+                    <p class="copy">Since 2018 I’ve designed software for small teams in analytics, finance, health and
+                        developer tools. Most projects start with a workflow everyone agrees is painful and nobody has
+                        had time to fix.</p>
+                    <p class="copy">I cover the whole path: talking to users, sketching flows, designing in Figma and
+                        building the production front end. Because one person does both, nothing gets lost between the
+                        mockup and what ships.</p>
+
+                    <a class="book" href="#contact">Book a 20-minute call
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4.5" width="18" height="16" rx="3" />
+                            <path d="M3 10h18M8 2.5v4M16 2.5v4" />
+                        </svg>
+                    </a>
+
+                    <p class="mono-label">Where I’ve worked</p>
+                    <ul class="jobs">
+                        <li>
+                            <time>2023 – now</time>
+                            <h3>Independent</h3>
+                            <p class="co">Lisbon</p>
+                            <p class="what">Design and front-end builds for early-stage teams.</p>
+                        </li>
+                        <li>
+                            <time>2020 – 2023</time>
+                            <h3>Senior product designer</h3>
+                            <p class="co">Loopcraft</p>
+                            <p class="what">Led the design system and the redesign of the core editor.</p>
+                        </li>
+                        <li>
+                            <time>2018 – 2020</time>
+                            <h3>Product designer</h3>
+                            <p class="co">Tallyhive</p>
+                            <p class="what">First design hire. Shaped invoicing and onboarding from the ground up.</p>
+                        </li>
+                    </ul>
+
+                    <ul class="chips">
+                        <li>Figma</li>
+                        <li>React</li>
+                        <li>TypeScript</li>
+                        <li>Next.js</li>
+                        <li>Tailwind CSS</li>
+                        <li>Framer</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="explore" id="explorations">
+            <div class="ex-track" id="exTrack">
+                <div class="ex-stage">
+                    <div class="ex-globe" id="exGlobe">
+                        <div class="ex-scale" id="exScale">
+                            <div class="ex-sphere" id="exSphere"></div>
+                        </div>
+                    </div>
+                    <div class="ex-grid" id="exGrid">
+                        <div class="ex-head" id="exHead">
+                            <p class="eyebrow">Explorations</p>
+                            <h2>Made for fun.</h2>
+                            <p class="lead">3D renders, illustration and material studies from the evenings between
+                                client work.</p>
+                        </div>
+                        <div class="ex-cols">
+                            <div id="exC1"></div>
+                            <div id="exC2"></div>
+                            <div id="exC3"></div>
+                        </div>
+                    </div>
+                    <div class="ex-gal" id="exGal">
+                        <p class="eyebrow">Gallery</p>
+                        <h2>Our Latest Creations</h2>
+                        <p class="lead">A visual collection of our most recent works – each piece crafted with
+                            intention, emotion, and style.</p>
+                        <div class="gallery" id="exGallery"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="ft-wrap">
+            <div class="ft-top">
+                <div class="ft-brand">
+                    <a class="ft-logo" href="#home" aria-label="ShivayTech home">
+                        <i>
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                                <rect x="1" y="1" width="8" height="8" rx="2" fill="#fff" />
+                                <rect x="13" y="1" width="8" height="8" rx="2" fill="#fff" />
+                                <rect x="1" y="13" width="8" height="8" rx="2" fill="#fff" />
+                                <rect x="13" y="13" width="8" height="8" rx="2" fill="#fff" />
+                                <rect x="8" y="8" width="6" height="6" rx="1.5" fill="#2f6df6" />
+                            </svg>
+                        </i>
+                        Shivay Tech
+                    </a>
+                    <p>Product designer and front-end engineer in Lisbon. I help small teams make complicated software
+                        easy to use.</p>
+                    <span class="ft-pill"><i></i>Open for projects from November</span>
+                </div>
+
+                <nav aria-label="Pages">
+                    <p class="ft-h">Pages</p>
+                    <ul class="ft-links ft-pages">
+                        <li><a href="#case-studies">Work</a></li>
+                        <li><a href="#explorations">Explorations</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <nav aria-label="Elsewhere">
+                    <p class="ft-h">Elsewhere</p>
+                    <ul class="ft-links ft-else">
+                        <li><a href="#" target="_blank" rel="noopener">LinkedIn
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M8 7h9v9" />
+                                </svg></a></li>
+                        <li><a href="#" target="_blank" rel="noopener">GitHub
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M8 7h9v9" />
+                                </svg></a></li>
+                        <li><a href="#" target="_blank" rel="noopener">Dribbble
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M8 7h9v9" />
+                                </svg></a></li>
+                        <li><a href="#" target="_blank" rel="noopener">Read.cv
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M8 7h9v9" />
+                                </svg></a></li>
+                        <li><a href="#" target="_blank" rel="noopener">Framer
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M8 7h9v9" />
+                                </svg></a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <p class="ft-h">Say hello</p>
+                    <a class="ft-mail" href="mailto:hello@shivaytech.com">hello@shivaytech.com</a>
+                    <p class="ft-loc">Lisbon, Portugal</p>
+                </div>
+            </div>
+
+            <div class="ft-mark" id="ftMark" role="img" aria-label="Shivay Tech">
+                <canvas id="ftCanvas"></canvas>
+            </div>
+
+            <div class="ft-bottom">
+                <span>© 2026 Shivay Tech. Designed in Figma, built in code.</span>
+                <button class="ft-top-btn" id="ftTop" type="button" aria-label="Back to top">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19V5M6 11l6-6 6 6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Duplicate the card group once so translateX(-50%) loops with no jump
+        (function () {
+            var m = document.getElementById('marquee'),
+                g = document.getElementById('group'),
+                c = g.cloneNode(true);
+            c.removeAttribute('id');
+            c.setAttribute('aria-hidden', 'true');
+            c.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+            m.appendChild(c);
+        })();
+
+        var nav = document.getElementById('nav');
+        function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    </script>
+
+    <script>
+        // EXPLORATIONS: one pinned stage, driven by scroll
+        // 1) globe turns  2) globe explodes into the grid  3) grid scrolls  4) tiles shrink into the gallery
+        (function () {
+            var B = 'https://cdn.21st.dev/assets/mirror/';
+            var J = ['21/21bf561c0452c2fae65a5c747aeba0996e6942fcb8eb3e628c50478f458065c5.jpg',
+                '7c/7c873d1af9cfb98c26de10dc98e807bcec8de8321936158d1b0e82c6b7f73d0c.jpg',
+                '35/350edca6de5b00194dbba8be86d6fc51f9192901ed127fd67855f369ff3bc9e5.jpg',
+                'dc/dc1338c2544ff95224a36bff0cd432e122417e6250bfd0ff82fbfceacfbf3283.jpg',
+                'ba/ba6557999b707efbaa73506debbc594e0703c071fdfc05951c9b355f0ad078e8.jpg',
+                '67/676c45dea273e8467aa434fbd08669408fe0a8b9151902e3ac39c7dc74cab416.jpg'].map(function (u) { return B + u; });
+            var W = ['55/55d7712d25873e38893cc6a872b4297eb7b01ccd6a58d720c9f71338e8ee3a88.webp',
+                'd6/d6927167b8f9b55f851ec4453773898f89bb7c2d009e996174a73434311dd8c1.webp',
+                '59/59e7be2af2a18ef1f08bb9c76873d66455c21f29faca292e62380d357eb5ca0d.webp',
+                'df/df35b73dc62799067ed7b59e36fa29f4e8ea1e65f26bf722c0acdbff8dff7b29.webp',
+                'd8/d84f75d898a31cf3cf865b70b1a51e4a85639d3d5499f67681a08232179b6588.webp',
+                'f1/f1d1425873a886a8ffe44439fdc73b8e439bea366b5739f855697ffe49e840f8.webp',
+                'e8/e85a069a611a07a9c5dfb4eea2a4b2fd0c0c386336ab5327c1d1b9515acb6d8d.webp',
+                '48/48330614ad5b02fd951cc86cf110ce483e584ecec2a69acee7b99af76cad0b3e.webp',
+                '48/480014cf40f6fd77ecabe48fa5d019e833a58f8a67ef619ce0cdce07ba4c9a89.webp',
+                '18/18a390f597b03840f7a46766a619b9cf3e6e17b98e64e5ad2550ef635991df5b.webp',
+                '30/300761d034672ecaf5fc99fe96c7c4a4eb2909c0061aa004ef6ad9129a57dc47.webp',
+                '99/998c09917cc5a03b8fe4e87fb97c13ccd6775f04345993fa1150b27a18140214.webp'].map(function (u) { return B + u; });
+            var SRC = J.concat(W);
+
+            // EDIT ME: title, label, picture (index in SRC), shape. Three per column.
+            // NOTE: tiles 0-5 use the same images as the gallery (J), so they morph into the gallery slots.
+            var TILES = [
+                ['Soft form', '3D · 2026', 0, 'r45'], ['Prism crystal', '3D · 2026', 1, 'r45'], ['Fur sphere', 'Motion · 2025', 2, 'r11'],
+                ['Folk flower studies', 'Illustration · 2025', 3, 'r11'], ['Gilded bust', 'Material study · 2024', 4, 'r45'], ['Bloom coil', '3D · 2025', 5, 'rw2'],
+                ['Lattice moon', '3D · 2026', 6, 'r45'], ['Balance study', '3D · 2025', 7, 'rw'], ['Exploded lens', 'Illustration · 2024', 8, 'r45']
+            ];
+
+            var $ = function (id) { return document.getElementById(id); };
+            var track = $('exTrack'), globeL = $('exGlobe'), gScale = $('exScale'), sphere = $('exSphere'),
+                gridL = $('exGrid'), head = $('exHead'), galL = $('exGal'), stageEl = track.querySelector('.ex-stage');
+            var RAD = Math.PI / 180, GOLD = Math.PI * (3 - Math.sqrt(5)), N = 56, R0 = 272, TEMPO = 7, TILT0 = -14;
+            var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+            var ease = function (x) { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+            // sheets: Fibonacci spiral over the sphere
+            var places = [], sheets = [];
+            for (var i = 0; i < N; i++) {
+                var y = 1 - i / (N - 1) * 2, r = Math.sqrt(Math.max(0, 1 - y * y)), a = GOLD * i;
+                var x = Math.cos(a) * r, z = Math.sin(a) * r;
+                places.push({ x: x, y: y, z: z, lon: Math.atan2(x, z) / RAD, lat: Math.asin(y) / RAD });
+                var d = document.createElement('div'), im = new Image();
+                d.className = 'sheet'; im.src = SRC[i % SRC.length]; im.alt = ''; im.draggable = false; im.loading = 'lazy';
+                d.appendChild(im); sphere.appendChild(d); sheets.push(d);
+            }
+            // grid tiles
+            var items = TILES.map(function (t, i) {
+                var f = document.createElement('figure');
+                f.className = 'item';
+                f.innerHTML = '<div class="pic ' + t[3] + '"><img alt="" draggable="false" src="' + SRC[t[2]] + '"></div><figcaption><b>' + t[0] + '</b><span>' + t[1] + '</span></figcaption>';
+                $('exC' + (Math.floor(i / 3) + 1)).appendChild(f);
+                return f;
+            });
+            var pics = items.map(function (f) { return f.querySelector('.pic'); });
+            var caps = items.map(function (f) { return f.querySelector('figcaption'); });
+            // gallery
+            J.forEach(function (u, i) {
+                var d = document.createElement('div');
+                d.innerHTML = '<img alt="Creation ' + (i + 1) + '" src="' + u + '">';
+                $('exGallery').appendChild(d);
+            });
+            var galBox = $('exGallery'), galItems = galBox.children;
+            var galText = [galL.children[0], galL.children[1], galL.children[2]];
+
+            var turn = -25, tilt = TILT0, swing = TEMPO, drag = false, last = 0, active = false, lastEb = -1;
+            var vh = 0, vw = 0, travel = 0, gy = 0, gx = 0, mass = 1, pos = [], pc = [], tgt = [];
+            var MORPH = 1.4; // length of the shrink phase in viewport heights (bigger = slower)
+
+            function measure() {
+                vh = innerHeight; vw = innerWidth;
+                items.forEach(function (f) { f.style.transform = 'none'; f.style.transformOrigin = ''; });
+                pics.forEach(function (p) { p.style.clipPath = ''; });
+                gridL.style.transform = 'none';
+                galL.style.transform = 'none';
+                var lr = gridL.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+                pos = items.map(function (f) {
+                    var q = f.getBoundingClientRect();
+                    return { x: q.left - lr.left + q.width / 2, y: q.top - lr.top + q.height / 2 };
+                });
+                // picture centre/size + its offset inside the figure (used as transform-origin for the shrink)
+                pc = items.map(function (f, i) {
+                    var q = f.getBoundingClientRect(), p = pics[i].getBoundingClientRect();
+                    return {
+                        x: p.left - lr.left + p.width / 2, y: p.top - lr.top + p.height / 2, w: p.width, h: p.height,
+                        ox: p.left - q.left + p.width / 2, oy: p.top - q.top + p.height / 2
+                    };
+                });
+                // where each tile has to land: its gallery slot (tiles beyond the gallery count collapse to the centre)
+                var gb = galBox.getBoundingClientRect();
+                tgt = items.map(function (f, i) {
+                    if (i < galItems.length) {
+                        var q = galItems[i].getBoundingClientRect();
+                        return { x: q.left - sr.left + q.width / 2, y: q.top - sr.top + q.height / 2, w: q.width, h: q.height };
+                    }
+                    return { x: gb.left - sr.left + gb.width / 2, y: gb.top - sr.top + gb.height / 2, w: 0, h: 0 };
+                });
+                travel = Math.max(0, gridL.offsetHeight - vh);
+                track.style.height = (vh + vh * .5 + vh + travel + vh * MORPH + vh * .3) + 'px';
+                var hb = head.getBoundingClientRect().bottom - lr.top;
+                gx = gridL.clientWidth / 2;
+                gy = hb + (vh - hb) / 2 + 10;
+                mass = Math.min(1, (vh - hb - 40) / 660, vw * .92 / 640);
+                gScale.style.top = gy + 'px';
+                globeL.style.perspectiveOrigin = '50% ' + gy + 'px';
+                lastEb = -1;
+            }
+
+            function frame(now) {
+                requestAnimationFrame(frame);
+                if (!active) return;
+                var dt = Math.min(50, now - last) / 1000; last = now;
+                var s = -track.getBoundingClientRect().top;
+                var A = vh * .5, Bd = vh, D = vh * MORPH;
+                var eIn = ease((s + vh * .6) / (vh * .6));
+                var pb = cl((s - A) / Bd), eb = ease(pb);
+                var cs = cl((s - A - Bd) / (travel || 1));
+                var edRaw = cl((s - A - Bd - travel) / D);   // linear 0..1 progress of the shrink phase
+                var ed = edRaw;
+
+                // globe
+                if (!reduced && !drag) {
+                    if (Math.abs(swing) > TEMPO) { turn += swing * dt; swing += (TEMPO - swing) * Math.min(1, dt * 1.6); }
+                    else { turn += TEMPO * dt; swing = TEMPO; }
+                }
+                turn += eb * 70 * dt;
+                globeL.style.opacity = eIn;
+                globeL.style.visibility = pb >= 1 ? 'hidden' : 'visible';
+                globeL.style.pointerEvents = (pb <= 0 && eIn > .5) ? 'auto' : 'none';
+                gScale.style.transform = 'scale(' + (mass * (.8 + .2 * eIn)) + ')';
+                sphere.style.transform = 'rotateX(' + tilt + 'deg) rotateY(' + turn + 'deg)';
+                var sy = Math.sin(turn * RAD), cy = Math.cos(turn * RAD), sx = Math.sin(tilt * RAD), cx = Math.cos(tilt * RAD);
+                var fade = 1 - cl(eb * 1.4 - .05), R = R0 + eb * 1300;
+                for (var i = 0; i < N; i++) {
+                    var p = places[i], depth = p.y * sx + (-p.x * sy + p.z * cy) * cx, n = (depth + 1) / 2;
+                    sheets[i].style.opacity = (.07 + .93 * n * Math.sqrt(n)) * fade;
+                    if (eb !== lastEb) sheets[i].style.transform = 'rotateY(' + p.lon + 'deg) rotateX(' + (-p.lat) + 'deg) translateZ(' + R + 'px) scale(' + (1 + eb * 1.2) + ')';
+                }
+                lastEb = eb;
+
+                // grid: tiles fly out of the globe, the layer scrolls up, then the tiles shrink into the gallery
+                var nG = galItems.length;
+                for (var k = 0; k < items.length; k++) {
+                    var f = items[k];
+                    if (ed <= 0) {
+                        var e = ease((pb - k * .04) / .68);
+                        f.style.opacity = cl(e * 2.5);
+                        f.style.transformOrigin = '';
+                        pics[k].style.clipPath = '';
+                        caps[k].style.opacity = '';
+                        f.style.transform = e >= 1 ? 'none' :
+                            'translate3d(' + ((gx - pos[k].x) * (1 - e)) + 'px,' + ((gy - pos[k].y) * (1 - e)) + 'px,0) rotate(' + ((1 - e) * (k % 2 ? 22 : -22)) + 'deg) scale(' + (.1 + .9 * e) + ')';
+                    } else {
+                        var T = tgt[k], P = pc[k];
+                        var m = ease((ed - k * .025) / .75);
+                        var S = T.w ? Math.max(T.w / P.w, T.h / P.h) : .04;   // "cover" scale so the picture fills its slot
+                        var sc = 1 + (S - 1) * m;
+                        f.style.transformOrigin = P.ox + 'px ' + P.oy + 'px';
+                        f.style.transform = 'translate3d(' + ((T.x - P.x) * m) + 'px,' + ((T.y + travel - P.y) * m) + 'px,0) scale(' + sc + ')';
+                        if (T.w) {
+                            // crop to the slot's aspect ratio while shrinking, so it matches object-fit: cover in the gallery
+                            var ix = (P.w - T.w / S) / 2 * m, iy = (P.h - T.h / S) / 2 * m, rr = 28 + (24 / S - 28) * m;
+                            pics[k].style.clipPath = 'inset(' + iy + 'px ' + ix + 'px round ' + rr + 'px)';
+                            f.style.opacity = 1 - cl((ed - .9) / .08);      // hand over to the real gallery image at the very end
+                        } else {
+                            pics[k].style.clipPath = '';
+                            f.style.opacity = 1 - cl(m * 1.25);             // extra tiles vanish into the centre
+                        }
+                        caps[k].style.opacity = 1 - cl(m * 4);
+                    }
+                }
+                gridL.style.transform = 'translate3d(0,' + (-cs * travel) + 'px,0)';
+                gridL.style.opacity = 1;
+                gridL.style.visibility = ed >= .995 ? 'hidden' : 'visible';
+                head.style.opacity = 1 - cl(ed * 3);
+
+                // gallery: heading fades in while tiles travel; real images take over at the end and stay
+                var gt = cl((ed - .35) / .4), gi = cl((ed - .9) / .08);
+                galL.style.opacity = 1;
+                galL.style.transform = 'none';
+                for (var t = 0; t < galText.length; t++) galText[t].style.opacity = gt;
+                galBox.style.opacity = gi;
+                galL.style.pointerEvents = ed > .97 ? 'auto' : 'none';
+            }
+
+            // drag the globe
+            var lx = 0, ly = 0, lt = 0;
+            globeL.addEventListener('pointerdown', function (e) {
+                if (reduced) return;
+                drag = true; lx = e.clientX; ly = e.clientY; lt = performance.now();
+                globeL.setPointerCapture(e.pointerId); globeL.classList.add('grab');
+            });
+            globeL.addEventListener('pointermove', function (e) {
+                if (!drag) return;
+                var dx = e.clientX - lx, dy = e.clientY - ly, dt = Math.max(8, performance.now() - lt);
+                turn += dx * .32;
+                tilt = Math.max(-52, Math.min(52, tilt - dy * .22));
+                swing = dx * .32 * 1000 / dt;
+                lx = e.clientX; ly = e.clientY; lt = performance.now();
+            });
+            function up() { drag = false; swing = Math.max(-900, Math.min(900, swing)); globeL.classList.remove('grab'); }
+            globeL.addEventListener('pointerup', up);
+            globeL.addEventListener('pointercancel', up);
+
+            new IntersectionObserver(function (en) { active = en[0].isIntersecting; }, { rootMargin: '100% 0px 100% 0px' }).observe(track);
+            var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measure, 120); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+            addEventListener('load', measure);
+            measure();
+            requestAnimationFrame(frame);
+        })();
+    </script>
+
+    <script>
+        // FOOTER: particle wordmark (dots gather in when scrolled into view, scatter away from the cursor)
+        (function () {
+            var wrap = document.getElementById('ftMark'), canvas = document.getElementById('ftCanvas');
+            if (!wrap || !canvas) return;
+
+            // EDIT ME
+            var OPTS = {
+                text: 'Shivay Tech',
+                fontFamily: 'Inter',
+                fontWeight: 700,
+                letterSpacing: -0.065,      // em
+                color: [238, 240, 244],
+                hoverColor: [134, 176, 250],
+                gap: 4,                     // px between dots
+                dotSize: 0.6,
+                radius: 110,                // cursor push radius
+                force: 6,
+                fade: true,                 // fade out toward the bottom of the letters
+                assemble: true,             // dots fly in on first view
+                twinkle: true
+            };
+            OPTS.animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            var HEAT_LEVELS = 4, ALPHA_LEVELS = 10;
+
+            function fadeAlpha(t) {
+                if (t <= 0.18) return 0;
+                if (t <= 0.55) return ((t - 0.18) / 0.37) * 0.35;
+                return 0.35 + ((t - 0.55) / 0.45) * 0.65;
+            }
+
+            function createEngine(canvas, opts) {
+                var ctx = canvas.getContext('2d');
+                var W = 0, H = 0, n = 0, gapUsed = opts.gap;
+                var hx = new Float32Array(0), hy = new Float32Array(0), px = new Float32Array(0), py = new Float32Array(0),
+                    vx = new Float32Array(0), vy = new Float32Array(0), base = new Float32Array(0), heat = new Float32Array(0),
+                    phase = new Float32Array(0), delay = new Float32Array(0), bucket = new Int16Array(0), order = new Int32Array(0);
+                var raf = 0, running = false, assembled = !opts.assemble || !opts.animate, assembleStart = -1;
+                var mouse = { x: -9999, y: -9999, active: false };
+                var buckets = HEAT_LEVELS * ALPHA_LEVELS;
+                var counts = new Int32Array(buckets + 1);
+
+                function fontString(size) {
+                    return opts.fontWeight + ' ' + size + 'px "' + opts.fontFamily + '", sans-serif';
+                }
+
+                function build(width) {
+                    W = Math.max(1, width);
+                    var gap = W < 600 ? Math.max(2.5, opts.gap * 0.75) : opts.gap;
+                    gapUsed = gap;
+                    var pad = gap;
+                    var off = document.createElement('canvas');
+                    var o = off.getContext('2d', { willReadFrequently: true });
+                    var hasLS = typeof o.letterSpacing === 'string';
+
+                    // measure at 100px, then scale so the ink spans the full width
+                    o.font = fontString(100);
+                    if (hasLS) o.letterSpacing = (opts.letterSpacing * 100) + 'px';
+                    var m = o.measureText(opts.text);
+                    var inkW100 = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) || m.width;
+                    var fs = 100 * (W - pad * 2) / inkW100;
+                    var k = fs / 100;
+                    var ascent = m.actualBoundingBoxAscent * k;
+                    var descent = m.actualBoundingBoxDescent * k;
+                    H = Math.ceil(ascent + descent + pad * 2);
+
+                    off.width = Math.ceil(W);
+                    off.height = H;
+                    o.font = fontString(fs);
+                    if (hasLS) o.letterSpacing = (opts.letterSpacing * fs) + 'px';
+                    o.fillStyle = '#fff';
+                    o.textBaseline = 'alphabetic';
+                    var baseline = pad + ascent;
+                    var x = pad + m.actualBoundingBoxLeft * k;
+                    if (hasLS) {
+                        o.fillText(opts.text, x, baseline);
+                    } else {
+                        for (var c = 0; c < opts.text.length; c++) {
+                            var ch = opts.text.charAt(c);
+                            o.fillText(ch, x, baseline);
+                            x += o.measureText(ch).width + opts.letterSpacing * fs;
+                        }
+                    }
+
+                    var data = o.getImageData(0, 0, off.width, off.height).data;
+                    var inkTop = pad, inkBottom = pad + ascent + descent;
+                    var xs = [], ys = [], al = [];
+                    for (var y = gap / 2; y < H; y += gap) {
+                        for (var xx = gap / 2; xx < W; xx += gap) {
+                            var idx = ((y | 0) * off.width + (xx | 0)) * 4 + 3;
+                            if (data[idx] > 110) {
+                                xs.push(xx); ys.push(y);
+                                var t = (inkBottom - y) / (inkBottom - inkTop);
+                                al.push(opts.fade ? fadeAlpha(Math.min(1, Math.max(0, t))) : 1);
+                            }
+                        }
+                    }
+
+                    n = xs.length;
+                    hx = Float32Array.from(xs); hy = Float32Array.from(ys); base = Float32Array.from(al);
+                    px = new Float32Array(n); py = new Float32Array(n);
+                    vx = new Float32Array(n); vy = new Float32Array(n);
+                    heat = new Float32Array(n); phase = new Float32Array(n); delay = new Float32Array(n);
+                    bucket = new Int16Array(n); order = new Int32Array(n);
+                    for (var i = 0; i < n; i++) {
+                        phase[i] = Math.random() * Math.PI * 2;
+                        delay[i] = (hx[i] / W) * 0.7 + Math.random() * 0.35;
+                        if (assembled) { px[i] = hx[i]; py[i] = hy[i]; }
+                        else { px[i] = hx[i] + (Math.random() - 0.5) * W * 0.35; py[i] = H + Math.random() * H * 0.9; }
+                    }
+
+                    var dpr = Math.min(2, window.devicePixelRatio || 1);
+                    canvas.width = Math.round(W * dpr);
+                    canvas.height = Math.round(H * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    draw(0);
+                    return H / W;
+                }
+
+                function step(time) {
+                    var t = time / 1000;
+                    if (!assembled && assembleStart < 0) assembleStart = t;
+                    var since = assembleStart < 0 ? 99 : t - assembleStart;
+                    var R = opts.radius, R2 = R * R, settled = true;
+                    for (var i = 0; i < n; i++) {
+                        if (!assembled && since < delay[i]) continue;
+                        var ax = (hx[i] - px[i]) * 0.055, ay = (hy[i] - py[i]) * 0.055;
+                        if (mouse.active) {
+                            var dx = px[i] - mouse.x, dy = py[i] - mouse.y;
+                            var d2 = dx * dx + dy * dy;
+                            if (d2 < R2 && d2 > 0.01) {
+                                var d = Math.sqrt(d2);
+                                var f = (1 - d / R) * (1 - d / R) * opts.force;
+                                ax += (dx / d) * f; ay += (dy / d) * f;
+                                heat[i] = Math.min(1, heat[i] + 0.25);
+                            }
+                        }
+                        vx[i] = (vx[i] + ax) * 0.84;
+                        vy[i] = (vy[i] + ay) * 0.84;
+                        px[i] += vx[i]; py[i] += vy[i];
+                        heat[i] *= 0.955;
+                        if (Math.abs(vx[i]) + Math.abs(vy[i]) > 0.02 || heat[i] > 0.02) settled = false;
+                    }
+                    if (!assembled && since > 1.05 + 1.2) assembled = true;
+                    draw(t);
+                    return settled && assembled;
+                }
+
+                function draw(t) {
+                    ctx.clearRect(0, 0, W, H);
+                    if (n === 0) return;
+                    var since = assembleStart < 0 ? (assembled ? 99 : 0) : t - assembleStart;
+                    counts.fill(0);
+                    for (var i = 0; i < n; i++) {
+                        var a = base[i];
+                        if (opts.twinkle && opts.animate) a *= 0.82 + 0.18 * Math.sin(t * 1.6 + phase[i]);
+                        if (!assembled) a *= Math.min(1, Math.max(0, (since - delay[i]) / 0.6));
+                        var h = heat[i];
+                        a = Math.max(a, h * 0.95);
+                        var aq = Math.round(a * (ALPHA_LEVELS - 1));
+                        if (aq <= 0) {
+                            bucket[i] = buckets;
+                        } else {
+                            var hq = Math.min(HEAT_LEVELS - 1, Math.round(h * (HEAT_LEVELS - 1)));
+                            bucket[i] = hq * ALPHA_LEVELS + aq;
+                        }
+                        counts[bucket[i]]++;
+                    }
+                    // counting sort by bucket so each colour is filled in one pass
+                    var sum = 0, starts = new Int32Array(buckets + 1);
+                    for (var b = 0; b <= buckets; b++) { starts[b] = sum; sum += counts[b]; }
+                    var cursor = starts.slice();
+                    for (var j0 = 0; j0 < n; j0++) order[cursor[bucket[j0]]++] = j0;
+                    var c0 = opts.color, c1 = opts.hoverColor;
+                    for (var bb = 0; bb < buckets; bb++) {
+                        var c = counts[bb];
+                        if (c === 0) continue;
+                        var hq2 = Math.floor(bb / ALPHA_LEVELS), aq2 = bb % ALPHA_LEVELS;
+                        var mix = hq2 / (HEAT_LEVELS - 1);
+                        var r = Math.round(c0[0] + (c1[0] - c0[0]) * mix);
+                        var g = Math.round(c0[1] + (c1[1] - c0[1]) * mix);
+                        var bl = Math.round(c0[2] + (c1[2] - c0[2]) * mix);
+                        var rad = (gapUsed * opts.dotSize * (1 + mix * 0.45)) / 2;
+                        ctx.fillStyle = 'rgba(' + r + ', ' + g + ', ' + bl + ', ' + (aq2 / (ALPHA_LEVELS - 1)) + ')';
+                        ctx.beginPath();
+                        for (var j = starts[bb]; j < starts[bb] + c; j++) {
+                            var ii = order[j];
+                            ctx.moveTo(px[ii] + rad, py[ii]);
+                            ctx.arc(px[ii], py[ii], rad, 0, Math.PI * 2);
+                        }
+                        ctx.fill();
+                    }
+                }
+
+                function loop(time) {
+                    if (!running) return;
+                    var idle = step(time);
+                    if (idle && !opts.twinkle && !mouse.active) { running = false; return; }
+                    raf = requestAnimationFrame(loop);
+                }
+
+                return {
+                    resize: build,
+                    start: function () { if (running || !opts.animate) return; running = true; raf = requestAnimationFrame(loop); },
+                    stop: function () { running = false; cancelAnimationFrame(raf); },
+                    pointer: function (x, y, activeP) {
+                        mouse.x = x; mouse.y = y; mouse.active = activeP;
+                        if (activeP && !running && opts.animate) { running = true; raf = requestAnimationFrame(loop); }
+                    }
+                };
+            }
+
+            var fontReady = (document.fonts && document.fonts.load)
+                ? document.fonts.load(OPTS.fontWeight + ' 100px "' + OPTS.fontFamily + '"').catch(function () { })
+                : Promise.resolve();
+
+            fontReady.then(function () {
+                var engine = createEngine(canvas, OPTS), lastWidth = 0;
+                function measureMark() {
+                    var w = wrap.getBoundingClientRect().width;
+                    if (Math.abs(w - lastWidth) < 1) return;
+                    lastWidth = w;
+                    var ratio = engine.resize(w);
+                    wrap.style.aspectRatio = String(1 / ratio);
+                }
+                measureMark();
+                new ResizeObserver(measureMark).observe(wrap);
+
+                if (OPTS.animate) {
+                    new IntersectionObserver(function (en) {
+                        if (en[0].isIntersecting) engine.start(); else engine.stop();
+                    }, { threshold: 0.25 }).observe(wrap);
+
+                    function move(e) {
+                        var rect = wrap.getBoundingClientRect();
+                        engine.pointer(e.clientX - rect.left, e.clientY - rect.top, true);
+                    }
+                    function leave() { engine.pointer(-9999, -9999, false); }
+                    wrap.addEventListener('pointermove', move);
+                    wrap.addEventListener('pointerdown', move);
+                    wrap.addEventListener('pointerleave', leave);
+                    wrap.addEventListener('pointercancel', leave);
+                }
+            });
+
+            // back to top
+            document.getElementById('ftTop').addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
+    <script>
+        // CURSOR TRAIL: thin line that follows the mouse and fades out (mouse/pen only, off for reduced motion)
+        (function () {
+            if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            // EDIT ME
+            var OPTS = { color: '#86B0FA', thickness: 2, length: 320, opacity: 0.7 };
+
+            var canvas = document.createElement('canvas');
+            canvas.setAttribute('aria-hidden', 'true');
+            canvas.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:100;display:block';
+            document.body.appendChild(canvas);
+            var ctx = canvas.getContext('2d');
+            var points = [], raf = 0, running = false, w = 0, h = 0;
+
+            function resize() {
+                var dpr = Math.min(2, window.devicePixelRatio || 1);
+                w = window.innerWidth; h = window.innerHeight;
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+            }
+
+            function draw() {
+                var now = performance.now();
+                while (points.length && now - points[0].t > OPTS.length) points.shift();
+                ctx.clearRect(0, 0, w, h);
+                var n = points.length;
+                if (n > 2) {
+                    ctx.strokeStyle = OPTS.color;
+                    for (var i = 1; i < n - 1; i++) {
+                        // older points are thinner and fainter, so the line tapers into nothing
+                        var k = Math.max(0, Math.min(1, 1 - (now - points[i].t) / OPTS.length));
+                        var p0 = points[i - 1], p1 = points[i], p2 = points[i + 1];
+                        ctx.globalAlpha = OPTS.opacity * k * k;
+                        ctx.lineWidth = Math.max(0.35, OPTS.thickness * k);
+                        ctx.beginPath();
+                        ctx.moveTo((p0.x + p1.x) / 2, (p0.y + p1.y) / 2);
+                        ctx.quadraticCurveTo(p1.x, p1.y, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+                        ctx.stroke();
+                    }
+                    ctx.globalAlpha = 1;
+                }
+                if (points.length > 0) raf = requestAnimationFrame(draw);
+                else running = false;
+            }
+
+            function add(x, y, t) {
+                var last = points[points.length - 1];
+                if (last && Math.abs(last.x - x) + Math.abs(last.y - y) < 1.5) return;
+                points.push({ x: x, y: y, t: t });
+                if (points.length > 80) points.shift();
+            }
+
+            window.addEventListener('pointermove', function (e) {
+                if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+                var evs = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
+                if (evs.length > 1) { for (var i = 0; i < evs.length; i++) add(evs[i].clientX, evs[i].clientY, performance.now()); }
+                else add(e.clientX, e.clientY, performance.now());
+                if (!running) { running = true; raf = requestAnimationFrame(draw); }
+            }, { passive: true });
+            document.documentElement.addEventListener('pointerleave', function () { points.length = 0; });
+            window.addEventListener('resize', resize);
+            resize();
+        })();
+    </script>
+</body>
+
+</html>
